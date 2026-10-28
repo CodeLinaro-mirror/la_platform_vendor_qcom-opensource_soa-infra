@@ -312,6 +312,7 @@
         }
     ],
     "max-payload-size-unreliable" : "500000",
+    "max-payload-size-local" : "500000",
     "routing" : "vsomeip_daemon_vlan1500",
     "network" : "vsomeip_vlan1500",
     "service-discovery" :
