@@ -6,7 +6,7 @@
     {
         "level" : "debug",
         "console" : "false",
-        "file" : { "enable" : "true", "path" : "/data/vendor/someip/vsomeip_vlan1500.log" },
+        "file" : { "enable" : "false", "path" : "/data/vendor/someip/vsomeip_vlan1500.log" },
         "dlt" : "false"
     },
     "applications" :
@@ -312,6 +312,7 @@
         }
     ],
     "max-payload-size-unreliable" : "500000",
+    "max-payload-size-local" : "500000",
     "routing" : "vsomeip_daemon_vlan1500",
     "network" : "vsomeip_vlan1500",
     "service-discovery" :
