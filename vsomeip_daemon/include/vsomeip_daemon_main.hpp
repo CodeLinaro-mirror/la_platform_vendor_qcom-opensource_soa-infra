@@ -7,5 +7,7 @@
 #include <iostream>
 #include <unistd.h>
 
+#include <android-base/logging.h>
+
 #include <vsomeip/vsomeip.hpp>
 #include <vsomeip/internal/logger.hpp>
