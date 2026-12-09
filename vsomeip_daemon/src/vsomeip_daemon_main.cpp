@@ -24,8 +24,8 @@ void wait_for_shutdown_signal()
     int received_signal = 0;
     sigwait(&signal_set, &received_signal);
 
-    std::cerr << " [vsomeip_daemon] received signal " << received_signal
-              << ", stopping gracefully" << std::endl;
+    LOG(WARNING) << __func__ << ": received signal " << received_signal
+              << ", stopping gracefully";
     if (g_daemon_app) {
         g_daemon_app->stop();
     }
@@ -37,31 +37,31 @@ int vsomeip_daemon_start(std::string app_name)
       std::shared_ptr<vsomeip::runtime> daemon_runtime= vsomeip::runtime::get();
 
       if (!daemon_runtime) {
-        std::cerr <<  " [vsomeip_daemon] " << app_name << " daemon_runtime error " << std::endl;
+        LOG(ERROR) << __func__ << ":" << app_name << " daemon_runtime error";
         return -1;
       }
       g_daemon_app = daemon_runtime->create_application(app_name);
       if (g_daemon_app->init())
       {
         if (g_daemon_app->is_routing()) {
-            std::cerr <<  " [vsomeip_daemon] " << app_name << " start " << std::endl;
+            LOG(INFO) << __func__ << ":" << app_name << " start";
             std::thread signal_thread(wait_for_shutdown_signal);
             g_daemon_app->start();
             signal_thread.join();
         }
         else {
-            std::cerr <<  " [vsomeip_daemon] " << app_name << " is_routing error " << std::endl;
+            LOG(ERROR) << __func__ << ":" << app_name << " is_routing error";
         }
       }
       else {
-            std::cerr <<  " [vsomeip_daemon] " << app_name << " init error " << std::endl;
+            LOG(ERROR) << __func__ << ":" << app_name << " init error";
       }
       return 0;
 }
 
 int main(int argc, char* argv[])
 {
-      std::cerr <<  " [vsomeip_daemon] Entry  arg count " << argc << std::endl;
+      LOG(INFO) << __func__ << ": Entry arg count " << argc;
 
       // Block before creating the app so every thread vsomeip spawns
       // inherits the mask; only wait_for_shutdown_signal's sigwait() will
@@ -94,6 +94,6 @@ int main(int argc, char* argv[])
     }
     std::string int_name = "vsomeip_daemon_"+nw_name;
     vsomeip_daemon_start(int_name);
-    std::cerr <<  " [vsomeip_daemon] Exit " << std::endl;
+    LOG(ERROR) << __func__ << ": Exit";
     return 0;
 }
